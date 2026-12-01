@@ -1,0 +1,16 @@
+
+*.out
+*.slxc
+*.xml
+*.h
+*.c
+*.l
+*.mat
+*.tlc
+*.tlh
+*.o
+*.bat
+*.mk
+*.dmr
+*.rsp
+*.tmw
