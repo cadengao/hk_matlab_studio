@@ -1,0 +1,121 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ModelInterface GUID="cf55989285fa4c949b44d57f42d11779" Time="1796262490069" DateString="2026年12月3日 09:48:10" ModelName="ICD" ModelRemark="">
+	<Device name="系统">
+		<IN>
+			<Block id="3000001" name="开启关闭通道指令" canonicalName="上位机→东方程控电源；0x01 开启/关闭通道；命令-应答方式，无固定周期；RS-422；115200bps 8N1；小端。从帧头至数据区所有字节的算术和低8位；非CRC8。" varName="开启关闭通道指令通讯协议" size="6" type="Error" transType="0" period="0" inout="0" dataType="1" checksumSigOffset="" checksumSigLen="" checksumAlgorithm="CRC8" checksumStartOffset="" checksumByteLen="" checksumFieldOffset="" checksumFieldLen="" hasCheckSum="0" isFormat="0">
+				<Signal isDynamic="0" id="0" name="分组" size="48" bits="48" offset="0" type="0" byteOrder="0">
+					<Field id="3100001" idx="1" name="帧头 1" bits="8" offset="0" type="FIELD_FIXDATA" sign="0" lsb="0" msb="0" Range="" scale="[0,1,0]" value="AAH" canonicalName="固定 0xAA" />
+					<Field id="3100002" idx="2" name="帧头 2" bits="8" offset="8" type="FIELD_FIXDATA" sign="0" lsb="0" msb="0" Range="" scale="[0,1,0]" value="55H" canonicalName="固定 0x55" />
+					<Field id="3100003" idx="3" name="信息长度" bits="8" offset="16" type="FIELD_FIXDATA" sign="0" lsb="0" msb="0" Range="" scale="[0,1,0]" value="3" canonicalName="从功能码到校验和共 3 字节" />
+					<Field id="3100004" idx="4" name="功能码" bits="8" offset="24" type="FIELD_FIXDATA" sign="0" lsb="0" msb="0" Range="" scale="[0,1,0]" value="01H" canonicalName="0x01：开启/关闭通道" />
+					<Field id="3100005" idx="5" name="通道开关控制字" bits="8" offset="32" type="FIELD_FIXDATA" sign="0" lsb="0" msb="0" Range="" scale="[0,1,0]" canonicalName="Bit0：CH1，0关闭/1开启&#xA;Bit1：CH2，0关闭/1开启&#xA;Bit2~Bit7：预留，固定 0" />
+					<Field id="3100006" idx="6" name="校验和" bits="8" offset="40" type="FIELD_FIXDATA" sign="0" lsb="0" msb="0" Range="" scale="[0,1,0]" canonicalName="从帧头至数据区所有字节的算术和低8位；非CRC8。" />
+				</Signal>
+			</Block>
+			<Block id="3000002" name="设置电压电流指令" canonicalName="上位机→东方程控电源；0x02 设置电压/电流；命令-应答方式，无固定周期；RS-422；115200bps 8N1；小端。从帧头至数据区所有字节的算术和低8位；非CRC8。" varName="设置电压电流指令通讯协议" size="13" type="Error" transType="0" period="0" inout="0" dataType="1" checksumSigOffset="" checksumSigLen="" checksumAlgorithm="CRC8" checksumStartOffset="" checksumByteLen="" checksumFieldOffset="" checksumFieldLen="" hasCheckSum="0" isFormat="0">
+				<Signal isDynamic="0" id="0" name="分组" size="104" bits="104" offset="0" type="0" byteOrder="0">
+					<Field id="3100007" idx="1" name="帧头 1" bits="8" offset="0" type="FIELD_FIXDATA" sign="0" lsb="0" msb="0" Range="" scale="[0,1,0]" value="AAH" canonicalName="固定 0xAA" />
+					<Field id="3100008" idx="2" name="帧头 2" bits="8" offset="8" type="FIELD_FIXDATA" sign="0" lsb="0" msb="0" Range="" scale="[0,1,0]" value="55H" canonicalName="固定 0x55" />
+					<Field id="3100009" idx="3" name="信息长度" bits="8" offset="16" type="FIELD_FIXDATA" sign="0" lsb="0" msb="0" Range="" scale="[0,1,0]" value="10" canonicalName="从功能码到校验和共 10 字节" />
+					<Field id="3100010" idx="4" name="功能码" bits="8" offset="24" type="FIELD_FIXDATA" sign="0" lsb="0" msb="0" Range="" scale="[0,1,0]" value="02H" canonicalName="0x02：设置电压/电流" />
+					<Field id="3100011" idx="5" name="CH1电压设定" bits="16" offset="32" type="FIELD_FIXDATA" sign="1" lsb="0" msb="0" Range="" scale="[0,0.01,0]" canonicalName="Int16 补码，小端；分辨率 0.01 V；实际值=传输值×0.01；符号须与电源输出极性一致，极性不符返回 0x4 且设置不生效" />
+					<Field id="3100012" idx="6" name="CH1电流设定" bits="16" offset="48" type="FIELD_FIXDATA" sign="1" lsb="0" msb="0" Range="" scale="[0,0.01,0]" canonicalName="Int16，小端；分辨率 0.01 A；实际值=传输值×0.01；0.00 A~设备额定范围" />
+					<Field id="3100013" idx="7" name="CH2电压设定" bits="16" offset="64" type="FIELD_FIXDATA" sign="1" lsb="0" msb="0" Range="" scale="[0,0.01,0]" canonicalName="Int16 补码，小端；分辨率 0.01 V；实际值=传输值×0.01；符号须与电源输出极性一致，极性不符返回 0x4 且设置不生效" />
+					<Field id="3100014" idx="8" name="CH2电流设定" bits="16" offset="80" type="FIELD_FIXDATA" sign="1" lsb="0" msb="0" Range="" scale="[0,0.01,0]" canonicalName="Int16，小端；分辨率 0.01 A；实际值=传输值×0.01；0.00 A~设备额定范围" />
+					<Field id="3100015" idx="9" name="校验和" bits="8" offset="96" type="FIELD_FIXDATA" sign="0" lsb="0" msb="0" Range="" scale="[0,1,0]" canonicalName="从帧头至数据区所有字节的算术和低8位；非CRC8。" />
+				</Signal>
+			</Block>
+			<Block id="3000003" name="查询指令" canonicalName="上位机→东方程控电源；0x03 查询；数据区为空；命令-应答方式，无固定周期；RS-422；115200bps 8N1；小端。从帧头至数据区所有字节的算术和低8位；非CRC8。" varName="查询指令通讯协议" size="5" type="Error" transType="0" period="0" inout="0" dataType="1" checksumSigOffset="" checksumSigLen="" checksumAlgorithm="CRC8" checksumStartOffset="" checksumByteLen="" checksumFieldOffset="" checksumFieldLen="" hasCheckSum="0" isFormat="0">
+				<Signal isDynamic="0" id="0" name="分组" size="40" bits="40" offset="0" type="0" byteOrder="0">
+					<Field id="3100016" idx="1" name="帧头 1" bits="8" offset="0" type="FIELD_FIXDATA" sign="0" lsb="0" msb="0" Range="" scale="[0,1,0]" value="AAH" canonicalName="固定 0xAA" />
+					<Field id="3100017" idx="2" name="帧头 2" bits="8" offset="8" type="FIELD_FIXDATA" sign="0" lsb="0" msb="0" Range="" scale="[0,1,0]" value="55H" canonicalName="固定 0x55" />
+					<Field id="3100018" idx="3" name="信息长度" bits="8" offset="16" type="FIELD_FIXDATA" sign="0" lsb="0" msb="0" Range="" scale="[0,1,0]" value="2" canonicalName="从功能码到校验和共 2 字节" />
+					<Field id="3100019" idx="4" name="功能码" bits="8" offset="24" type="FIELD_FIXDATA" sign="0" lsb="0" msb="0" Range="" scale="[0,1,0]" value="03H" canonicalName="0x03：查询两路电压、电流" />
+					<Field id="3100020" idx="5" name="校验和" bits="8" offset="32" type="FIELD_FIXDATA" sign="0" lsb="0" msb="0" Range="" scale="[0,1,0]" canonicalName="从帧头至数据区所有字节的算术和低8位；非CRC8。" />
+				</Signal>
+			</Block>
+			<Block id="3000004" name="命令应答" canonicalName="东方程控电源→上位机；0x01/0x02 命令的统一应答，数据区为空；RS-422；115200bps 8N1；小端。从帧头至数据区所有字节的算术和低8位；非CRC8。" varName="命令应答通讯协议" size="6" type="Error" transType="0" period="0" inout="0" dataType="1" checksumSigOffset="" checksumSigLen="" checksumAlgorithm="CRC8" checksumStartOffset="" checksumByteLen="" checksumFieldOffset="" checksumFieldLen="" hasCheckSum="0" isFormat="0">
+				<Signal isDynamic="0" id="0" name="分组" size="48" bits="48" offset="0" type="0" byteOrder="0">
+					<Field id="3100021" idx="1" name="帧头 1" bits="8" offset="0" type="FIELD_FIXDATA" sign="0" lsb="0" msb="0" Range="" scale="[0,1,0]" value="AAH" canonicalName="固定 0xAA" />
+					<Field id="3100022" idx="2" name="帧头 2" bits="8" offset="8" type="FIELD_FIXDATA" sign="0" lsb="0" msb="0" Range="" scale="[0,1,0]" value="55H" canonicalName="固定 0x55" />
+					<Field id="3100023" idx="3" name="信息长度" bits="8" offset="16" type="FIELD_FIXDATA" sign="0" lsb="0" msb="0" Range="" scale="[0,1,0]" value="3" canonicalName="从功能码到校验和共 3 字节" />
+					<Field id="3100024" idx="4" name="功能码" bits="8" offset="24" type="FIELD_FIXDATA" sign="0" lsb="0" msb="0" Range="" scale="[0,1,0]" canonicalName="原样返回请求功能码（0x01 或 0x02）" />
+					<Field id="3100025" idx="5" name="状态码" bits="8" offset="32" type="FIELD_FIXDATA" sign="0" lsb="0" msb="0" Range="" scale="[0,1,0]" canonicalName="状态码 1 字节：Bit7~Bit4=CH1，Bit3~Bit0=CH2；0x0成功；0x1功能码错误；0x2参数范围错误；0x3当前状态不允许执行；0x4设备内部错误；0x5~0xF保留。不涉及某通道时该半字节固定 0x0。" />
+					<Field id="3100026" idx="6" name="校验和" bits="8" offset="40" type="FIELD_FIXDATA" sign="0" lsb="0" msb="0" Range="" scale="[0,1,0]" canonicalName="从帧头至数据区所有字节的算术和低8位；非CRC8。" />
+				</Signal>
+			</Block>
+			<Block id="3000005" name="查询应答" canonicalName="东方程控电源→上位机；0x03 查询应答，固定 8 字节数据（CH1电压/CH1电流/CH2电压/CH2电流）；RS-422；115200bps 8N1；小端。从帧头至数据区所有字节的算术和低8位；非CRC8。" varName="查询应答通讯协议" size="14" type="Error" transType="0" period="0" inout="0" dataType="1" checksumSigOffset="" checksumSigLen="" checksumAlgorithm="CRC8" checksumStartOffset="" checksumByteLen="" checksumFieldOffset="" checksumFieldLen="" hasCheckSum="0" isFormat="0">
+				<Signal isDynamic="0" id="0" name="分组" size="112" bits="112" offset="0" type="0" byteOrder="0">
+					<Field id="3100027" idx="1" name="帧头 1" bits="8" offset="0" type="FIELD_FIXDATA" sign="0" lsb="0" msb="0" Range="" scale="[0,1,0]" value="AAH" canonicalName="固定 0xAA" />
+					<Field id="3100028" idx="2" name="帧头 2" bits="8" offset="8" type="FIELD_FIXDATA" sign="0" lsb="0" msb="0" Range="" scale="[0,1,0]" value="55H" canonicalName="固定 0x55" />
+					<Field id="3100029" idx="3" name="信息长度" bits="8" offset="16" type="FIELD_FIXDATA" sign="0" lsb="0" msb="0" Range="" scale="[0,1,0]" value="11" canonicalName="从功能码到校验和共 11 字节" />
+					<Field id="3100030" idx="4" name="功能码" bits="8" offset="24" type="FIELD_FIXDATA" sign="0" lsb="0" msb="0" Range="" scale="[0,1,0]" value="03H" canonicalName="原样返回请求功能码 0x03" />
+					<Field id="3100031" idx="5" name="状态码" bits="8" offset="32" type="FIELD_FIXDATA" sign="0" lsb="0" msb="0" Range="" scale="[0,1,0]" canonicalName="状态码 1 字节：Bit7~Bit4=CH1，Bit3~Bit0=CH2；0x0成功；0x1功能码错误；0x2参数范围错误；0x3当前状态不允许执行；0x4设备内部错误；0x5~0xF保留。不涉及某通道时该半字节固定 0x0。" />
+					<Field id="3100032" idx="6" name="CH1电压反馈" bits="16" offset="40" type="FIELD_FIXDATA" sign="1" lsb="0" msb="0" Range="" scale="[0,0.01,0]" canonicalName="Int16 补码，小端；分辨率 0.01 V；实际值=传输值×0.01" />
+					<Field id="3100033" idx="7" name="CH1电流反馈" bits="16" offset="56" type="FIELD_FIXDATA" sign="1" lsb="0" msb="0" Range="" scale="[0,0.01,0]" canonicalName="Int16，小端；分辨率 0.01 A；实际值=传输值×0.01" />
+					<Field id="3100034" idx="8" name="CH2电压反馈" bits="16" offset="72" type="FIELD_FIXDATA" sign="1" lsb="0" msb="0" Range="" scale="[0,0.01,0]" canonicalName="Int16 补码，小端；分辨率 0.01 V；实际值=传输值×0.01" />
+					<Field id="3100035" idx="9" name="CH2电流反馈" bits="16" offset="88" type="FIELD_FIXDATA" sign="1" lsb="0" msb="0" Range="" scale="[0,0.01,0]" canonicalName="Int16，小端；分辨率 0.01 A；实际值=传输值×0.01" />
+					<Field id="3100036" idx="10" name="校验和" bits="8" offset="104" type="FIELD_FIXDATA" sign="0" lsb="0" msb="0" Range="" scale="[0,1,0]" canonicalName="从帧头至数据区所有字节的算术和低8位；非CRC8。" />
+				</Signal>
+			</Block>
+		</IN>
+		<OUT>
+			<Block id="3000001" name="开启关闭通道指令" canonicalName="上位机→东方程控电源；0x01 开启/关闭通道；命令-应答方式，无固定周期；RS-422；115200bps 8N1；小端。从帧头至数据区所有字节的算术和低8位；非CRC8。" varName="开启关闭通道指令通讯协议" size="6" type="Error" transType="0" period="0" inout="1" dataType="1" checksumSigOffset="" checksumSigLen="" checksumAlgorithm="CRC8" checksumStartOffset="" checksumByteLen="" checksumFieldOffset="" checksumFieldLen="" hasCheckSum="0" isFormat="0">
+				<Signal isDynamic="0" id="0" name="分组" size="48" bits="48" offset="0" type="0" byteOrder="0">
+					<Field id="3100001" idx="1" name="帧头 1" bits="8" offset="0" type="FIELD_FIXDATA" sign="0" lsb="0" msb="0" Range="" scale="[0,1,0]" value="AAH" canonicalName="固定 0xAA" />
+					<Field id="3100002" idx="2" name="帧头 2" bits="8" offset="8" type="FIELD_FIXDATA" sign="0" lsb="0" msb="0" Range="" scale="[0,1,0]" value="55H" canonicalName="固定 0x55" />
+					<Field id="3100003" idx="3" name="信息长度" bits="8" offset="16" type="FIELD_FIXDATA" sign="0" lsb="0" msb="0" Range="" scale="[0,1,0]" value="3" canonicalName="从功能码到校验和共 3 字节" />
+					<Field id="3100004" idx="4" name="功能码" bits="8" offset="24" type="FIELD_FIXDATA" sign="0" lsb="0" msb="0" Range="" scale="[0,1,0]" value="01H" canonicalName="0x01：开启/关闭通道" />
+					<Field id="3100005" idx="5" name="通道开关控制字" bits="8" offset="32" type="FIELD_FIXDATA" sign="0" lsb="0" msb="0" Range="" scale="[0,1,0]" canonicalName="Bit0：CH1，0关闭/1开启&#xA;Bit1：CH2，0关闭/1开启&#xA;Bit2~Bit7：预留，固定 0" />
+					<Field id="3100006" idx="6" name="校验和" bits="8" offset="40" type="FIELD_FIXDATA" sign="0" lsb="0" msb="0" Range="" scale="[0,1,0]" canonicalName="从帧头至数据区所有字节的算术和低8位；非CRC8。" />
+				</Signal>
+			</Block>
+			<Block id="3000002" name="设置电压电流指令" canonicalName="上位机→东方程控电源；0x02 设置电压/电流；命令-应答方式，无固定周期；RS-422；115200bps 8N1；小端。从帧头至数据区所有字节的算术和低8位；非CRC8。" varName="设置电压电流指令通讯协议" size="13" type="Error" transType="0" period="0" inout="1" dataType="1" checksumSigOffset="" checksumSigLen="" checksumAlgorithm="CRC8" checksumStartOffset="" checksumByteLen="" checksumFieldOffset="" checksumFieldLen="" hasCheckSum="0" isFormat="0">
+				<Signal isDynamic="0" id="0" name="分组" size="104" bits="104" offset="0" type="0" byteOrder="0">
+					<Field id="3100007" idx="1" name="帧头 1" bits="8" offset="0" type="FIELD_FIXDATA" sign="0" lsb="0" msb="0" Range="" scale="[0,1,0]" value="AAH" canonicalName="固定 0xAA" />
+					<Field id="3100008" idx="2" name="帧头 2" bits="8" offset="8" type="FIELD_FIXDATA" sign="0" lsb="0" msb="0" Range="" scale="[0,1,0]" value="55H" canonicalName="固定 0x55" />
+					<Field id="3100009" idx="3" name="信息长度" bits="8" offset="16" type="FIELD_FIXDATA" sign="0" lsb="0" msb="0" Range="" scale="[0,1,0]" value="10" canonicalName="从功能码到校验和共 10 字节" />
+					<Field id="3100010" idx="4" name="功能码" bits="8" offset="24" type="FIELD_FIXDATA" sign="0" lsb="0" msb="0" Range="" scale="[0,1,0]" value="02H" canonicalName="0x02：设置电压/电流" />
+					<Field id="3100011" idx="5" name="CH1电压设定" bits="16" offset="32" type="FIELD_FIXDATA" sign="1" lsb="0" msb="0" Range="" scale="[0,0.01,0]" canonicalName="Int16 补码，小端；分辨率 0.01 V；实际值=传输值×0.01；符号须与电源输出极性一致，极性不符返回 0x4 且设置不生效" />
+					<Field id="3100012" idx="6" name="CH1电流设定" bits="16" offset="48" type="FIELD_FIXDATA" sign="1" lsb="0" msb="0" Range="" scale="[0,0.01,0]" canonicalName="Int16，小端；分辨率 0.01 A；实际值=传输值×0.01；0.00 A~设备额定范围" />
+					<Field id="3100013" idx="7" name="CH2电压设定" bits="16" offset="64" type="FIELD_FIXDATA" sign="1" lsb="0" msb="0" Range="" scale="[0,0.01,0]" canonicalName="Int16 补码，小端；分辨率 0.01 V；实际值=传输值×0.01；符号须与电源输出极性一致，极性不符返回 0x4 且设置不生效" />
+					<Field id="3100014" idx="8" name="CH2电流设定" bits="16" offset="80" type="FIELD_FIXDATA" sign="1" lsb="0" msb="0" Range="" scale="[0,0.01,0]" canonicalName="Int16，小端；分辨率 0.01 A；实际值=传输值×0.01；0.00 A~设备额定范围" />
+					<Field id="3100015" idx="9" name="校验和" bits="8" offset="96" type="FIELD_FIXDATA" sign="0" lsb="0" msb="0" Range="" scale="[0,1,0]" canonicalName="从帧头至数据区所有字节的算术和低8位；非CRC8。" />
+				</Signal>
+			</Block>
+			<Block id="3000003" name="查询指令" canonicalName="上位机→东方程控电源；0x03 查询；数据区为空；命令-应答方式，无固定周期；RS-422；115200bps 8N1；小端。从帧头至数据区所有字节的算术和低8位；非CRC8。" varName="查询指令通讯协议" size="5" type="Error" transType="0" period="0" inout="1" dataType="1" checksumSigOffset="" checksumSigLen="" checksumAlgorithm="CRC8" checksumStartOffset="" checksumByteLen="" checksumFieldOffset="" checksumFieldLen="" hasCheckSum="0" isFormat="0">
+				<Signal isDynamic="0" id="0" name="分组" size="40" bits="40" offset="0" type="0" byteOrder="0">
+					<Field id="3100016" idx="1" name="帧头 1" bits="8" offset="0" type="FIELD_FIXDATA" sign="0" lsb="0" msb="0" Range="" scale="[0,1,0]" value="AAH" canonicalName="固定 0xAA" />
+					<Field id="3100017" idx="2" name="帧头 2" bits="8" offset="8" type="FIELD_FIXDATA" sign="0" lsb="0" msb="0" Range="" scale="[0,1,0]" value="55H" canonicalName="固定 0x55" />
+					<Field id="3100018" idx="3" name="信息长度" bits="8" offset="16" type="FIELD_FIXDATA" sign="0" lsb="0" msb="0" Range="" scale="[0,1,0]" value="2" canonicalName="从功能码到校验和共 2 字节" />
+					<Field id="3100019" idx="4" name="功能码" bits="8" offset="24" type="FIELD_FIXDATA" sign="0" lsb="0" msb="0" Range="" scale="[0,1,0]" value="03H" canonicalName="0x03：查询两路电压、电流" />
+					<Field id="3100020" idx="5" name="校验和" bits="8" offset="32" type="FIELD_FIXDATA" sign="0" lsb="0" msb="0" Range="" scale="[0,1,0]" canonicalName="从帧头至数据区所有字节的算术和低8位；非CRC8。" />
+				</Signal>
+			</Block>
+			<Block id="3000004" name="命令应答" canonicalName="东方程控电源→上位机；0x01/0x02 命令的统一应答，数据区为空；RS-422；115200bps 8N1；小端。从帧头至数据区所有字节的算术和低8位；非CRC8。" varName="命令应答通讯协议" size="6" type="Error" transType="0" period="0" inout="1" dataType="1" checksumSigOffset="" checksumSigLen="" checksumAlgorithm="CRC8" checksumStartOffset="" checksumByteLen="" checksumFieldOffset="" checksumFieldLen="" hasCheckSum="0" isFormat="0">
+				<Signal isDynamic="0" id="0" name="分组" size="48" bits="48" offset="0" type="0" byteOrder="0">
+					<Field id="3100021" idx="1" name="帧头 1" bits="8" offset="0" type="FIELD_FIXDATA" sign="0" lsb="0" msb="0" Range="" scale="[0,1,0]" value="AAH" canonicalName="固定 0xAA" />
+					<Field id="3100022" idx="2" name="帧头 2" bits="8" offset="8" type="FIELD_FIXDATA" sign="0" lsb="0" msb="0" Range="" scale="[0,1,0]" value="55H" canonicalName="固定 0x55" />
+					<Field id="3100023" idx="3" name="信息长度" bits="8" offset="16" type="FIELD_FIXDATA" sign="0" lsb="0" msb="0" Range="" scale="[0,1,0]" value="3" canonicalName="从功能码到校验和共 3 字节" />
+					<Field id="3100024" idx="4" name="功能码" bits="8" offset="24" type="FIELD_FIXDATA" sign="0" lsb="0" msb="0" Range="" scale="[0,1,0]" canonicalName="原样返回请求功能码（0x01 或 0x02）" />
+					<Field id="3100025" idx="5" name="状态码" bits="8" offset="32" type="FIELD_FIXDATA" sign="0" lsb="0" msb="0" Range="" scale="[0,1,0]" canonicalName="状态码 1 字节：Bit7~Bit4=CH1，Bit3~Bit0=CH2；0x0成功；0x1功能码错误；0x2参数范围错误；0x3当前状态不允许执行；0x4设备内部错误；0x5~0xF保留。不涉及某通道时该半字节固定 0x0。" />
+					<Field id="3100026" idx="6" name="校验和" bits="8" offset="40" type="FIELD_FIXDATA" sign="0" lsb="0" msb="0" Range="" scale="[0,1,0]" canonicalName="从帧头至数据区所有字节的算术和低8位；非CRC8。" />
+				</Signal>
+			</Block>
+			<Block id="3000005" name="查询应答" canonicalName="东方程控电源→上位机；0x03 查询应答，固定 8 字节数据（CH1电压/CH1电流/CH2电压/CH2电流）；RS-422；115200bps 8N1；小端。从帧头至数据区所有字节的算术和低8位；非CRC8。" varName="查询应答通讯协议" size="14" type="Error" transType="0" period="0" inout="1" dataType="1" checksumSigOffset="" checksumSigLen="" checksumAlgorithm="CRC8" checksumStartOffset="" checksumByteLen="" checksumFieldOffset="" checksumFieldLen="" hasCheckSum="0" isFormat="0">
+				<Signal isDynamic="0" id="0" name="分组" size="112" bits="112" offset="0" type="0" byteOrder="0">
+					<Field id="3100027" idx="1" name="帧头 1" bits="8" offset="0" type="FIELD_FIXDATA" sign="0" lsb="0" msb="0" Range="" scale="[0,1,0]" value="AAH" canonicalName="固定 0xAA" />
+					<Field id="3100028" idx="2" name="帧头 2" bits="8" offset="8" type="FIELD_FIXDATA" sign="0" lsb="0" msb="0" Range="" scale="[0,1,0]" value="55H" canonicalName="固定 0x55" />
+					<Field id="3100029" idx="3" name="信息长度" bits="8" offset="16" type="FIELD_FIXDATA" sign="0" lsb="0" msb="0" Range="" scale="[0,1,0]" value="11" canonicalName="从功能码到校验和共 11 字节" />
+					<Field id="3100030" idx="4" name="功能码" bits="8" offset="24" type="FIELD_FIXDATA" sign="0" lsb="0" msb="0" Range="" scale="[0,1,0]" value="03H" canonicalName="原样返回请求功能码 0x03" />
+					<Field id="3100031" idx="5" name="状态码" bits="8" offset="32" type="FIELD_FIXDATA" sign="0" lsb="0" msb="0" Range="" scale="[0,1,0]" canonicalName="状态码 1 字节：Bit7~Bit4=CH1，Bit3~Bit0=CH2；0x0成功；0x1功能码错误；0x2参数范围错误；0x3当前状态不允许执行；0x4设备内部错误；0x5~0xF保留。不涉及某通道时该半字节固定 0x0。" />
+					<Field id="3100032" idx="6" name="CH1电压反馈" bits="16" offset="40" type="FIELD_FIXDATA" sign="1" lsb="0" msb="0" Range="" scale="[0,0.01,0]" canonicalName="Int16 补码，小端；分辨率 0.01 V；实际值=传输值×0.01" />
+					<Field id="3100033" idx="7" name="CH1电流反馈" bits="16" offset="56" type="FIELD_FIXDATA" sign="1" lsb="0" msb="0" Range="" scale="[0,0.01,0]" canonicalName="Int16，小端；分辨率 0.01 A；实际值=传输值×0.01" />
+					<Field id="3100034" idx="8" name="CH2电压反馈" bits="16" offset="72" type="FIELD_FIXDATA" sign="1" lsb="0" msb="0" Range="" scale="[0,0.01,0]" canonicalName="Int16 补码，小端；分辨率 0.01 V；实际值=传输值×0.01" />
+					<Field id="3100035" idx="9" name="CH2电流反馈" bits="16" offset="88" type="FIELD_FIXDATA" sign="1" lsb="0" msb="0" Range="" scale="[0,0.01,0]" canonicalName="Int16，小端；分辨率 0.01 A；实际值=传输值×0.01" />
+					<Field id="3100036" idx="10" name="校验和" bits="8" offset="104" type="FIELD_FIXDATA" sign="0" lsb="0" msb="0" Range="" scale="[0,1,0]" canonicalName="从帧头至数据区所有字节的算术和低8位；非CRC8。" />
+				</Signal>
+			</Block>
+		</OUT>
+	</Device>
+</ModelInterface>

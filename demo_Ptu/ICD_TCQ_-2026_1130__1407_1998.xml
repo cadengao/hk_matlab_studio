@@ -1,0 +1,149 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ModelInterface GUID="1c497dcc7fc74698885885744f1f7fe0" Time="1796047645327" DateString="2026年11月30日 14:07:25" ModelName="ICD" ModelRemark="">
+	<Device name="系统">
+		<IN>
+			<Block id="1871816" name="工作状态反馈" canonicalName="通用人机交互模拟单元→实时仿真机；周期10ms；115200bps，8N1，小端。" varName="工作状态反馈通讯协议" size="42" type="Error" transType="0" period="10" inout="0" dataType="1" checksumSigOffset="" checksumSigLen="" checksumAlgorithm="CRC8" checksumStartOffset="" checksumByteLen="" checksumFieldOffset="" checksumFieldLen="" hasCheckSum="0" isFormat="0">
+				<Signal isDynamic="0" id="0" name="分组" size="336" bits="336" offset="0" type="0" byteOrder="0">
+					<Field id="1871817" idx="1" name="帧头 1" bits="8" offset="0" type="FIELD_FIXDATA" sign="0" lsb="0" msb="0" Range="" scale="[0,1,0]" value="55H" canonicalName="" />
+					<Field id="1871818" idx="2" name="帧头 2" bits="8" offset="8" type="FIELD_FIXDATA" sign="0" lsb="0" msb="0" Range="" scale="[0,1,0]" value="AAH" canonicalName="" />
+					<Field id="1871819" idx="3" name="数据长度" bits="8" offset="16" type="FIELD_FIXDATA" sign="0" lsb="0" msb="0" Range="" scale="[0,1,0]" value="38" canonicalName="" />
+					<Field id="1871820" idx="4" name="发送帧计数" bits="8" offset="24" type="FIELD_FIXDATA" sign="0" lsb="0" msb="0" Range="" scale="[0,1,0]" canonicalName="每次发送+1" />
+					<Field id="1871821" idx="5" name="自动油门随动工作模式" bits="8" offset="32" type="FIELD_FIXDATA" sign="0" lsb="0" msb="0" Range="" scale="[0,1,0]" canonicalName="BIT0：关闭模式&#xA;BIT1：速度随动&#xA;BIT2：位置随动&#xA;BIT3：操纵力模拟&#xA;BIT4：卡阻模拟&#xA;BIT5：锁定模拟&#xA;BIT6：TBD&#xA;BIT7：TBD" />
+					<Field id="1871822" idx="6" name="左推力杆-实时速度反馈" bits="16" offset="40" type="FIELD_FIXDATA" sign="1" lsb="0" msb="0" Range="" scale="[0,0.01,0]" canonicalName="-327.68~327.67&#xA;单位：°/s" />
+					<Field id="1871823" idx="7" name="右推力杆-实时速度反馈" bits="16" offset="56" type="FIELD_FIXDATA" sign="1" lsb="0" msb="0" Range="" scale="[0,0.01,0]" canonicalName="-327.68~327.67&#xA;单位：°/s" />
+					<Field id="1871824" idx="8" name="左推力杆-实时位置反馈" bits="16" offset="72" type="FIELD_FIXDATA" sign="1" lsb="0" msb="0" Range="" scale="[0,0.01,0]" canonicalName="-327.68~327.67&#xA;单位：°" />
+					<Field id="1871825" idx="9" name="右推力杆-实时位置反馈" bits="16" offset="88" type="FIELD_FIXDATA" sign="1" lsb="0" msb="0" Range="" scale="[0,0.01,0]" canonicalName="-327.68~327.67&#xA;单位：°" />
+					<Field id="1871826" idx="10" name="左推力杆-电机施加操纵力" bits="16" offset="104" type="FIELD_FIXDATA" sign="1" lsb="0" msb="0" Range="" scale="[0,0.01,0]" canonicalName="-327.68~327.67&#xA;单位：N" />
+					<Field id="1871827" idx="11" name="右推力杆-电机施加操纵力" bits="16" offset="120" type="FIELD_FIXDATA" sign="1" lsb="0" msb="0" Range="" scale="[0,0.01,0]" canonicalName="-327.68~327.67&#xA;单位：N" />
+					<Field id="1871828" idx="12" name="自动油门随动PUBIT" bits="8" offset="136" type="FIELD_FIXDATA" sign="0" lsb="0" msb="0" Range="" scale="[0,1,0]" canonicalName="Bit0：电机驱动器状态&#xA;Bit1：左电机电源 28V 状态&#xA;Bit2：右电机电源 28V 状态&#xA;Bit3：二次电源 12V 状态&#xA;Bit4：二次电源 5V 状态&#xA;Bit5：TBD&#xA;Bit6：TBD&#xA;Bit7：TBD" />
+					<Field id="1871829" idx="13" name="自动油门随动PBIT" bits="16" offset="144" type="FIELD_FIXDATA" sign="0" lsb="0" msb="0" Range="" scale="[0,1,0]" canonicalName="Bit0：电机驱动器状态&#xA;Bit1：左电机电源 28V 状态&#xA;Bit2：右电机电源 28V 状态&#xA;Bit3：二次电源 12V 状态&#xA;Bit4：二次电源 5V 状态&#xA;Bit5：左电机旋变状态&#xA;Bit6：右电机旋变状态&#xA;Bit7：左电机母线电流状态&#xA;Bit8：右电机母线电流状态&#xA;Bit9：总线通讯状态&#xA;Bit10：TBD&#xA;Bit11：TBD&#xA;Bit12：TBD&#xA;Bit13：TBD&#xA;Bit14：TBD&#xA;Bit15：TBD" />
+					<Field id="1871830" idx="14" name="自动油门随动MBIT" bits="16" offset="160" type="FIELD_FIXDATA" sign="0" lsb="0" msb="0" Range="" scale="[0,1,0]" canonicalName="Bit0：电机驱动器状态&#xA;Bit1：左电机电源 28V 状态&#xA;Bit2：右电机电源 28V 状态&#xA;Bit3：二次电源 12V 状态&#xA;Bit4：二次电源 5V 状态&#xA;Bit5：左电机旋变状态&#xA;Bit6：右电机旋变状态&#xA;Bit7：左电机母线电流状态&#xA;Bit8：右电机母线电流状态&#xA;Bit9：总线通讯状态&#xA;Bit10：左电机随动状态&#xA;Bit11：右电机随动状态&#xA;Bit12：TBD&#xA;Bit13：TBD&#xA;Bit14：TBD&#xA;Bit15：TBD" />
+					<Field id="1871831" idx="15" name="左推力杆-开关状态反馈" bits="8" offset="176" type="FIELD_FIXDATA" sign="0" lsb="0" msb="0" Range="" scale="[0,1,0]" canonicalName="Bit0：TBD&#xA;Bit1：燃油控制开关，0：接通，1：断开&#xA;Bit2：AT 开关，0：接通，1：断开&#xA;Bit3：起复飞开关，0：接通，1：断开&#xA;Bit4~BIT7：TBD" />
+					<Field id="1871832" idx="16" name="右推力杆-开关状态反馈" bits="8" offset="184" type="FIELD_FIXDATA" sign="0" lsb="0" msb="0" Range="" scale="[0,1,0]" canonicalName="Bit0：TBD&#xA;Bit1：燃油控制开关，0：接通，1：断开&#xA;Bit2：AT 开关，0：接通，1：断开&#xA;Bit3：起复飞开关，0：接通，1：断开&#xA;Bit4~BIT7：TBD" />
+					<Field id="1871833" idx="17" name="左电磁锁作动行程" bits="8" offset="192" type="FIELD_FIXDATA" sign="0" lsb="0" msb="0" Range="" scale="[0,0.1,0]" canonicalName="0~25.5&#xA;单位：mm" />
+					<Field id="1871834" idx="18" name="右电磁锁作动行程" bits="8" offset="200" type="FIELD_FIXDATA" sign="0" lsb="0" msb="0" Range="" scale="[0,0.1,0]" canonicalName="0~25.5&#xA;单位：mm" />
+					<Field id="1871835" idx="19" name="左推力杆-实时操纵力反馈" bits="16" offset="208" type="FIELD_FIXDATA" sign="1" lsb="0" msb="0" Range="" scale="[0,0.01,0]" canonicalName="-327.68~327.67&#xA;单位：N" />
+					<Field id="1871836" idx="20" name="右推力杆-实时操纵力反馈" bits="16" offset="224" type="FIELD_FIXDATA" sign="1" lsb="0" msb="0" Range="" scale="[0,0.01,0]" canonicalName="-327.68~327.67&#xA;单位：N" />
+					<Field id="1871837" idx="21" name="TBD1" bits="8" offset="240" type="FIELD_FIXDATA" sign="0" lsb="0" msb="0" Range="" scale="[0,1,0]" canonicalName="" />
+					<Field id="1871838" idx="22" name="TBD2" bits="8" offset="248" type="FIELD_FIXDATA" sign="0" lsb="0" msb="0" Range="" scale="[0,1,0]" canonicalName="" />
+					<Field id="1871839" idx="23" name="TBD3" bits="8" offset="256" type="FIELD_FIXDATA" sign="0" lsb="0" msb="0" Range="" scale="[0,1,0]" canonicalName="" />
+					<Field id="1871840" idx="24" name="TBD4" bits="8" offset="264" type="FIELD_FIXDATA" sign="0" lsb="0" msb="0" Range="" scale="[0,1,0]" canonicalName="" />
+					<Field id="1871841" idx="25" name="TBD5" bits="8" offset="272" type="FIELD_FIXDATA" sign="0" lsb="0" msb="0" Range="" scale="[0,1,0]" canonicalName="" />
+					<Field id="1871842" idx="26" name="TBD6" bits="8" offset="280" type="FIELD_FIXDATA" sign="0" lsb="0" msb="0" Range="" scale="[0,1,0]" canonicalName="" />
+					<Field id="1871843" idx="27" name="TBD7" bits="8" offset="288" type="FIELD_FIXDATA" sign="0" lsb="0" msb="0" Range="" scale="[0,1,0]" canonicalName="" />
+					<Field id="1871844" idx="28" name="TBD8" bits="8" offset="296" type="FIELD_FIXDATA" sign="0" lsb="0" msb="0" Range="" scale="[0,1,0]" canonicalName="" />
+					<Field id="1871845" idx="29" name="TBD9" bits="8" offset="304" type="FIELD_FIXDATA" sign="0" lsb="0" msb="0" Range="" scale="[0,1,0]" canonicalName="" />
+					<Field id="1871846" idx="30" name="TBD10" bits="8" offset="312" type="FIELD_FIXDATA" sign="0" lsb="0" msb="0" Range="" scale="[0,1,0]" canonicalName="" />
+					<Field id="1871847" idx="31" name="校验和 1" bits="8" offset="320" type="FIELD_FIXDATA" sign="0" lsb="0" msb="0" Range="" scale="[0,1,0]" canonicalName="第3～40字节累加和；低8位。校验需在工具中按累加和配置，非CRC8。" />
+					<Field id="1871848" idx="32" name="校验和 2" bits="8" offset="328" type="FIELD_FIXDATA" sign="0" lsb="0" msb="0" Range="" scale="[0,1,0]" canonicalName="第3～40字节累加和；高8位。校验需在工具中按累加和配置，非CRC8。" />
+				</Signal>
+			</Block>
+			<Block id="1871785" name="工作指令" canonicalName="实时仿真机→通用人机交互模拟单元；周期不超过10ms；115200bps，8N1，小端。" varName="工作指令通讯协议" size="42" type="Error" transType="0" period="10" inout="0" dataType="1" checksumSigOffset="" checksumSigLen="" checksumAlgorithm="CRC8" checksumStartOffset="" checksumByteLen="" checksumFieldOffset="" checksumFieldLen="" hasCheckSum="0" isFormat="0">
+				<Signal isDynamic="0" id="0" name="分组" size="336" bits="336" offset="0" type="0" byteOrder="0">
+					<Field id="1871786" idx="1" name="帧头 1" bits="8" offset="0" type="FIELD_FIXDATA" sign="0" lsb="0" msb="0" Range="" scale="[0,1,0]" value="55H" canonicalName="" />
+					<Field id="1871787" idx="2" name="帧头 2" bits="8" offset="8" type="FIELD_FIXDATA" sign="0" lsb="0" msb="0" Range="" scale="[0,1,0]" value="AAH" canonicalName="" />
+					<Field id="1871788" idx="3" name="数据长度" bits="8" offset="16" type="FIELD_FIXDATA" sign="0" lsb="0" msb="0" Range="" scale="[0,1,0]" value="38" canonicalName="" />
+					<Field id="1871789" idx="4" name="指令次数" bits="8" offset="24" type="FIELD_FIXDATA" sign="0" lsb="0" msb="0" Range="" scale="[0,1,0]" canonicalName="指令每次+1" />
+					<Field id="1871790" idx="5" name="自动油门随动工作模式" bits="8" offset="32" type="FIELD_FIXDATA" sign="0" lsb="0" msb="0" Range="" scale="[0,1,0]" canonicalName="BIT0：关闭模式&#xA;BIT1：速度随动&#xA;BIT2：位置随动&#xA;BIT3：操纵力模拟&#xA;BIT4：卡阻模拟&#xA;BIT5：锁定模拟&#xA;BIT6：PBIT&#xA;BIT7：MBIT" />
+					<Field id="1871791" idx="6" name="左推力杆-速度指令" bits="16" offset="40" type="FIELD_FIXDATA" sign="1" lsb="0" msb="0" Range="" scale="[0,0.01,0]" canonicalName="-327.68~327.67&#xA;单位：°/s" />
+					<Field id="1871792" idx="7" name="右推力杆-速度指令" bits="16" offset="56" type="FIELD_FIXDATA" sign="1" lsb="0" msb="0" Range="" scale="[0,0.01,0]" canonicalName="-327.68~327.67&#xA;单位：°/s" />
+					<Field id="1871793" idx="8" name="左推力杆-位置指令" bits="16" offset="72" type="FIELD_FIXDATA" sign="1" lsb="0" msb="0" Range="" scale="[0,0.01,0]" canonicalName="-327.68~327.67&#xA;单位：°" />
+					<Field id="1871794" idx="9" name="右推力杆-位置指令" bits="16" offset="88" type="FIELD_FIXDATA" sign="1" lsb="0" msb="0" Range="" scale="[0,0.01,0]" canonicalName="-327.68~327.67&#xA;单位：°" />
+					<Field id="1871795" idx="10" name="左正推力杆-操纵力设定" bits="16" offset="104" type="FIELD_FIXDATA" sign="1" lsb="0" msb="0" Range="" scale="[0,0.01,0]" canonicalName="-327.68~327.67&#xA;单位：N" />
+					<Field id="1871796" idx="11" name="右正推力杆-操纵力设定" bits="16" offset="120" type="FIELD_FIXDATA" sign="1" lsb="0" msb="0" Range="" scale="[0,0.01,0]" canonicalName="-327.68~327.67&#xA;单位：N" />
+					<Field id="1871797" idx="12" name="左反推力杆-操纵力设定" bits="16" offset="136" type="FIELD_FIXDATA" sign="1" lsb="0" msb="0" Range="" scale="[0,0.01,0]" canonicalName="-327.68~327.67&#xA;单位：N" />
+					<Field id="1871798" idx="13" name="右反推力杆-操纵力设定" bits="16" offset="152" type="FIELD_FIXDATA" sign="1" lsb="0" msb="0" Range="" scale="[0,0.01,0]" canonicalName="-327.68~327.67&#xA;单位：N" />
+					<Field id="1871799" idx="14" name="左推力杆-卡阻力设定" bits="16" offset="168" type="FIELD_FIXDATA" sign="1" lsb="0" msb="0" Range="" scale="[0,0.01,0]" canonicalName="-327.68~327.67&#xA;单位：N" />
+					<Field id="1871800" idx="15" name="右推力杆-卡阻力设定" bits="16" offset="184" type="FIELD_FIXDATA" sign="1" lsb="0" msb="0" Range="" scale="[0,0.01,0]" canonicalName="-327.68~327.67&#xA;单位：N" />
+					<Field id="1871801" idx="16" name="左推力杆-锁定力设定" bits="16" offset="200" type="FIELD_FIXDATA" sign="1" lsb="0" msb="0" Range="" scale="[0,0.01,0]" canonicalName="-327.68~327.67&#xA;单位：N" />
+					<Field id="1871802" idx="17" name="右推力杆-锁定力设定" bits="16" offset="216" type="FIELD_FIXDATA" sign="1" lsb="0" msb="0" Range="" scale="[0,0.01,0]" canonicalName="-327.68~327.67&#xA;单位：N" />
+					<Field id="1871803" idx="18" name="左推力杆-电磁锁电流设定" bits="8" offset="232" type="FIELD_FIXDATA" sign="0" lsb="0" msb="0" Range="" scale="[0,0.02,0]" canonicalName="0~5.10&#xA;单位：A" />
+					<Field id="1871804" idx="19" name="右推力杆-电磁锁电流设定" bits="8" offset="240" type="FIELD_FIXDATA" sign="0" lsb="0" msb="0" Range="" scale="[0,0.02,0]" canonicalName="0~5.10&#xA;单位：A" />
+					<Field id="1871805" idx="20" name="左推力杆-延时吸合设定" bits="8" offset="248" type="FIELD_FIXDATA" sign="0" lsb="0" msb="0" Range="" scale="[0,1,0]" canonicalName="0~255&#xA;单位：ms" />
+					<Field id="1871806" idx="21" name="右推力杆-延时吸合设定" bits="8" offset="256" type="FIELD_FIXDATA" sign="0" lsb="0" msb="0" Range="" scale="[0,1,0]" canonicalName="0~255&#xA;单位：ms" />
+					<Field id="1871807" idx="22" name="左推力杆-摩擦阻尼力调节" bits="8" offset="264" type="FIELD_FIXDATA" sign="0" lsb="0" msb="0" Range="" scale="[0,0.1,0]" canonicalName="0~25.5&#xA;单位：N" />
+					<Field id="1871808" idx="23" name="右推力杆-摩擦阻尼力调节" bits="8" offset="272" type="FIELD_FIXDATA" sign="0" lsb="0" msb="0" Range="" scale="[0,0.1,0]" canonicalName="0~25.5&#xA;单位：N" />
+					<Field id="1871809" idx="24" name="TBD1" bits="8" offset="280" type="FIELD_FIXDATA" sign="0" lsb="0" msb="0" Range="" scale="[0,1,0]" canonicalName="——" />
+					<Field id="1871810" idx="25" name="TBD2" bits="8" offset="288" type="FIELD_FIXDATA" sign="0" lsb="0" msb="0" Range="" scale="[0,1,0]" canonicalName="——" />
+					<Field id="1871811" idx="26" name="TBD3" bits="8" offset="296" type="FIELD_FIXDATA" sign="0" lsb="0" msb="0" Range="" scale="[0,1,0]" canonicalName="——" />
+					<Field id="1871812" idx="27" name="TBD4" bits="8" offset="304" type="FIELD_FIXDATA" sign="0" lsb="0" msb="0" Range="" scale="[0,1,0]" canonicalName="——" />
+					<Field id="1871813" idx="28" name="TBD5" bits="8" offset="312" type="FIELD_FIXDATA" sign="0" lsb="0" msb="0" Range="" scale="[0,1,0]" canonicalName="——" />
+					<Field id="1871814" idx="29" name="校验和 1" bits="8" offset="320" type="FIELD_FIXDATA" sign="0" lsb="0" msb="0" Range="" scale="[0,1,0]" canonicalName="第3～40字节累加和；低8位。校验需在工具中按累加和配置，非CRC8。" />
+					<Field id="1871815" idx="30" name="校验和 2" bits="8" offset="328" type="FIELD_FIXDATA" sign="0" lsb="0" msb="0" Range="" scale="[0,1,0]" canonicalName="第3～40字节累加和；高8位。校验需在工具中按累加和配置，非CRC8。" />
+				</Signal>
+			</Block>
+		</IN>
+		<OUT>
+			<Block id="1871816" name="工作状态反馈" canonicalName="通用人机交互模拟单元→实时仿真机；周期10ms；115200bps，8N1，小端。" varName="工作状态反馈通讯协议" size="42" type="Error" transType="0" period="10" inout="1" dataType="1" checksumSigOffset="" checksumSigLen="" checksumAlgorithm="CRC8" checksumStartOffset="" checksumByteLen="" checksumFieldOffset="" checksumFieldLen="" hasCheckSum="0" isFormat="0">
+				<Signal isDynamic="0" id="0" name="分组" size="336" bits="336" offset="0" type="0" byteOrder="0">
+					<Field id="1871817" idx="1" name="帧头 1" bits="8" offset="0" type="FIELD_FIXDATA" sign="0" lsb="0" msb="0" Range="" scale="[0,1,0]" value="55H" canonicalName="" />
+					<Field id="1871818" idx="2" name="帧头 2" bits="8" offset="8" type="FIELD_FIXDATA" sign="0" lsb="0" msb="0" Range="" scale="[0,1,0]" value="AAH" canonicalName="" />
+					<Field id="1871819" idx="3" name="数据长度" bits="8" offset="16" type="FIELD_FIXDATA" sign="0" lsb="0" msb="0" Range="" scale="[0,1,0]" value="38" canonicalName="" />
+					<Field id="1871820" idx="4" name="发送帧计数" bits="8" offset="24" type="FIELD_FIXDATA" sign="0" lsb="0" msb="0" Range="" scale="[0,1,0]" canonicalName="每次发送+1" />
+					<Field id="1871821" idx="5" name="自动油门随动工作模式" bits="8" offset="32" type="FIELD_FIXDATA" sign="0" lsb="0" msb="0" Range="" scale="[0,1,0]" canonicalName="BIT0：关闭模式&#xA;BIT1：速度随动&#xA;BIT2：位置随动&#xA;BIT3：操纵力模拟&#xA;BIT4：卡阻模拟&#xA;BIT5：锁定模拟&#xA;BIT6：TBD&#xA;BIT7：TBD" />
+					<Field id="1871822" idx="6" name="左推力杆-实时速度反馈" bits="16" offset="40" type="FIELD_FIXDATA" sign="1" lsb="0" msb="0" Range="" scale="[0,0.01,0]" canonicalName="-327.68~327.67&#xA;单位：°/s" />
+					<Field id="1871823" idx="7" name="右推力杆-实时速度反馈" bits="16" offset="56" type="FIELD_FIXDATA" sign="1" lsb="0" msb="0" Range="" scale="[0,0.01,0]" canonicalName="-327.68~327.67&#xA;单位：°/s" />
+					<Field id="1871824" idx="8" name="左推力杆-实时位置反馈" bits="16" offset="72" type="FIELD_FIXDATA" sign="1" lsb="0" msb="0" Range="" scale="[0,0.01,0]" canonicalName="-327.68~327.67&#xA;单位：°" />
+					<Field id="1871825" idx="9" name="右推力杆-实时位置反馈" bits="16" offset="88" type="FIELD_FIXDATA" sign="1" lsb="0" msb="0" Range="" scale="[0,0.01,0]" canonicalName="-327.68~327.67&#xA;单位：°" />
+					<Field id="1871826" idx="10" name="左推力杆-电机施加操纵力" bits="16" offset="104" type="FIELD_FIXDATA" sign="1" lsb="0" msb="0" Range="" scale="[0,0.01,0]" canonicalName="-327.68~327.67&#xA;单位：N" />
+					<Field id="1871827" idx="11" name="右推力杆-电机施加操纵力" bits="16" offset="120" type="FIELD_FIXDATA" sign="1" lsb="0" msb="0" Range="" scale="[0,0.01,0]" canonicalName="-327.68~327.67&#xA;单位：N" />
+					<Field id="1871828" idx="12" name="自动油门随动PUBIT" bits="8" offset="136" type="FIELD_FIXDATA" sign="0" lsb="0" msb="0" Range="" scale="[0,1,0]" canonicalName="Bit0：电机驱动器状态&#xA;Bit1：左电机电源 28V 状态&#xA;Bit2：右电机电源 28V 状态&#xA;Bit3：二次电源 12V 状态&#xA;Bit4：二次电源 5V 状态&#xA;Bit5：TBD&#xA;Bit6：TBD&#xA;Bit7：TBD" />
+					<Field id="1871829" idx="13" name="自动油门随动PBIT" bits="16" offset="144" type="FIELD_FIXDATA" sign="0" lsb="0" msb="0" Range="" scale="[0,1,0]" canonicalName="Bit0：电机驱动器状态&#xA;Bit1：左电机电源 28V 状态&#xA;Bit2：右电机电源 28V 状态&#xA;Bit3：二次电源 12V 状态&#xA;Bit4：二次电源 5V 状态&#xA;Bit5：左电机旋变状态&#xA;Bit6：右电机旋变状态&#xA;Bit7：左电机母线电流状态&#xA;Bit8：右电机母线电流状态&#xA;Bit9：总线通讯状态&#xA;Bit10：TBD&#xA;Bit11：TBD&#xA;Bit12：TBD&#xA;Bit13：TBD&#xA;Bit14：TBD&#xA;Bit15：TBD" />
+					<Field id="1871830" idx="14" name="自动油门随动MBIT" bits="16" offset="160" type="FIELD_FIXDATA" sign="0" lsb="0" msb="0" Range="" scale="[0,1,0]" canonicalName="Bit0：电机驱动器状态&#xA;Bit1：左电机电源 28V 状态&#xA;Bit2：右电机电源 28V 状态&#xA;Bit3：二次电源 12V 状态&#xA;Bit4：二次电源 5V 状态&#xA;Bit5：左电机旋变状态&#xA;Bit6：右电机旋变状态&#xA;Bit7：左电机母线电流状态&#xA;Bit8：右电机母线电流状态&#xA;Bit9：总线通讯状态&#xA;Bit10：左电机随动状态&#xA;Bit11：右电机随动状态&#xA;Bit12：TBD&#xA;Bit13：TBD&#xA;Bit14：TBD&#xA;Bit15：TBD" />
+					<Field id="1871831" idx="15" name="左推力杆-开关状态反馈" bits="8" offset="176" type="FIELD_FIXDATA" sign="0" lsb="0" msb="0" Range="" scale="[0,1,0]" canonicalName="Bit0：TBD&#xA;Bit1：燃油控制开关，0：接通，1：断开&#xA;Bit2：AT 开关，0：接通，1：断开&#xA;Bit3：起复飞开关，0：接通，1：断开&#xA;Bit4~BIT7：TBD" />
+					<Field id="1871832" idx="16" name="右推力杆-开关状态反馈" bits="8" offset="184" type="FIELD_FIXDATA" sign="0" lsb="0" msb="0" Range="" scale="[0,1,0]" canonicalName="Bit0：TBD&#xA;Bit1：燃油控制开关，0：接通，1：断开&#xA;Bit2：AT 开关，0：接通，1：断开&#xA;Bit3：起复飞开关，0：接通，1：断开&#xA;Bit4~BIT7：TBD" />
+					<Field id="1871833" idx="17" name="左电磁锁作动行程" bits="8" offset="192" type="FIELD_FIXDATA" sign="0" lsb="0" msb="0" Range="" scale="[0,0.1,0]" canonicalName="0~25.5&#xA;单位：mm" />
+					<Field id="1871834" idx="18" name="右电磁锁作动行程" bits="8" offset="200" type="FIELD_FIXDATA" sign="0" lsb="0" msb="0" Range="" scale="[0,0.1,0]" canonicalName="0~25.5&#xA;单位：mm" />
+					<Field id="1871835" idx="19" name="左推力杆-实时操纵力反馈" bits="16" offset="208" type="FIELD_FIXDATA" sign="1" lsb="0" msb="0" Range="" scale="[0,0.01,0]" canonicalName="-327.68~327.67&#xA;单位：N" />
+					<Field id="1871836" idx="20" name="右推力杆-实时操纵力反馈" bits="16" offset="224" type="FIELD_FIXDATA" sign="1" lsb="0" msb="0" Range="" scale="[0,0.01,0]" canonicalName="-327.68~327.67&#xA;单位：N" />
+					<Field id="1871837" idx="21" name="TBD1" bits="8" offset="240" type="FIELD_FIXDATA" sign="0" lsb="0" msb="0" Range="" scale="[0,1,0]" canonicalName="" />
+					<Field id="1871838" idx="22" name="TBD2" bits="8" offset="248" type="FIELD_FIXDATA" sign="0" lsb="0" msb="0" Range="" scale="[0,1,0]" canonicalName="" />
+					<Field id="1871839" idx="23" name="TBD3" bits="8" offset="256" type="FIELD_FIXDATA" sign="0" lsb="0" msb="0" Range="" scale="[0,1,0]" canonicalName="" />
+					<Field id="1871840" idx="24" name="TBD4" bits="8" offset="264" type="FIELD_FIXDATA" sign="0" lsb="0" msb="0" Range="" scale="[0,1,0]" canonicalName="" />
+					<Field id="1871841" idx="25" name="TBD5" bits="8" offset="272" type="FIELD_FIXDATA" sign="0" lsb="0" msb="0" Range="" scale="[0,1,0]" canonicalName="" />
+					<Field id="1871842" idx="26" name="TBD6" bits="8" offset="280" type="FIELD_FIXDATA" sign="0" lsb="0" msb="0" Range="" scale="[0,1,0]" canonicalName="" />
+					<Field id="1871843" idx="27" name="TBD7" bits="8" offset="288" type="FIELD_FIXDATA" sign="0" lsb="0" msb="0" Range="" scale="[0,1,0]" canonicalName="" />
+					<Field id="1871844" idx="28" name="TBD8" bits="8" offset="296" type="FIELD_FIXDATA" sign="0" lsb="0" msb="0" Range="" scale="[0,1,0]" canonicalName="" />
+					<Field id="1871845" idx="29" name="TBD9" bits="8" offset="304" type="FIELD_FIXDATA" sign="0" lsb="0" msb="0" Range="" scale="[0,1,0]" canonicalName="" />
+					<Field id="1871846" idx="30" name="TBD10" bits="8" offset="312" type="FIELD_FIXDATA" sign="0" lsb="0" msb="0" Range="" scale="[0,1,0]" canonicalName="" />
+					<Field id="1871847" idx="31" name="校验和 1" bits="8" offset="320" type="FIELD_FIXDATA" sign="0" lsb="0" msb="0" Range="" scale="[0,1,0]" canonicalName="第3～40字节累加和；低8位。校验需在工具中按累加和配置，非CRC8。" />
+					<Field id="1871848" idx="32" name="校验和 2" bits="8" offset="328" type="FIELD_FIXDATA" sign="0" lsb="0" msb="0" Range="" scale="[0,1,0]" canonicalName="第3～40字节累加和；高8位。校验需在工具中按累加和配置，非CRC8。" />
+				</Signal>
+			</Block>
+			<Block id="1871785" name="工作指令" canonicalName="实时仿真机→通用人机交互模拟单元；周期不超过10ms；115200bps，8N1，小端。" varName="工作指令通讯协议" size="42" type="Error" transType="0" period="10" inout="1" dataType="1" checksumSigOffset="" checksumSigLen="" checksumAlgorithm="CRC8" checksumStartOffset="" checksumByteLen="" checksumFieldOffset="" checksumFieldLen="" hasCheckSum="0" isFormat="0">
+				<Signal isDynamic="0" id="0" name="分组" size="336" bits="336" offset="0" type="0" byteOrder="0">
+					<Field id="1871786" idx="1" name="帧头 1" bits="8" offset="0" type="FIELD_FIXDATA" sign="0" lsb="0" msb="0" Range="" scale="[0,1,0]" value="55H" canonicalName="" />
+					<Field id="1871787" idx="2" name="帧头 2" bits="8" offset="8" type="FIELD_FIXDATA" sign="0" lsb="0" msb="0" Range="" scale="[0,1,0]" value="AAH" canonicalName="" />
+					<Field id="1871788" idx="3" name="数据长度" bits="8" offset="16" type="FIELD_FIXDATA" sign="0" lsb="0" msb="0" Range="" scale="[0,1,0]" value="38" canonicalName="" />
+					<Field id="1871789" idx="4" name="指令次数" bits="8" offset="24" type="FIELD_FIXDATA" sign="0" lsb="0" msb="0" Range="" scale="[0,1,0]" canonicalName="指令每次+1" />
+					<Field id="1871790" idx="5" name="自动油门随动工作模式" bits="8" offset="32" type="FIELD_FIXDATA" sign="0" lsb="0" msb="0" Range="" scale="[0,1,0]" canonicalName="BIT0：关闭模式&#xA;BIT1：速度随动&#xA;BIT2：位置随动&#xA;BIT3：操纵力模拟&#xA;BIT4：卡阻模拟&#xA;BIT5：锁定模拟&#xA;BIT6：PBIT&#xA;BIT7：MBIT" />
+					<Field id="1871791" idx="6" name="左推力杆-速度指令" bits="16" offset="40" type="FIELD_FIXDATA" sign="1" lsb="0" msb="0" Range="" scale="[0,0.01,0]" canonicalName="-327.68~327.67&#xA;单位：°/s" />
+					<Field id="1871792" idx="7" name="右推力杆-速度指令" bits="16" offset="56" type="FIELD_FIXDATA" sign="1" lsb="0" msb="0" Range="" scale="[0,0.01,0]" canonicalName="-327.68~327.67&#xA;单位：°/s" />
+					<Field id="1871793" idx="8" name="左推力杆-位置指令" bits="16" offset="72" type="FIELD_FIXDATA" sign="1" lsb="0" msb="0" Range="" scale="[0,0.01,0]" canonicalName="-327.68~327.67&#xA;单位：°" />
+					<Field id="1871794" idx="9" name="右推力杆-位置指令" bits="16" offset="88" type="FIELD_FIXDATA" sign="1" lsb="0" msb="0" Range="" scale="[0,0.01,0]" canonicalName="-327.68~327.67&#xA;单位：°" />
+					<Field id="1871795" idx="10" name="左正推力杆-操纵力设定" bits="16" offset="104" type="FIELD_FIXDATA" sign="1" lsb="0" msb="0" Range="" scale="[0,0.01,0]" canonicalName="-327.68~327.67&#xA;单位：N" />
+					<Field id="1871796" idx="11" name="右正推力杆-操纵力设定" bits="16" offset="120" type="FIELD_FIXDATA" sign="1" lsb="0" msb="0" Range="" scale="[0,0.01,0]" canonicalName="-327.68~327.67&#xA;单位：N" />
+					<Field id="1871797" idx="12" name="左反推力杆-操纵力设定" bits="16" offset="136" type="FIELD_FIXDATA" sign="1" lsb="0" msb="0" Range="" scale="[0,0.01,0]" canonicalName="-327.68~327.67&#xA;单位：N" />
+					<Field id="1871798" idx="13" name="右反推力杆-操纵力设定" bits="16" offset="152" type="FIELD_FIXDATA" sign="1" lsb="0" msb="0" Range="" scale="[0,0.01,0]" canonicalName="-327.68~327.67&#xA;单位：N" />
+					<Field id="1871799" idx="14" name="左推力杆-卡阻力设定" bits="16" offset="168" type="FIELD_FIXDATA" sign="1" lsb="0" msb="0" Range="" scale="[0,0.01,0]" canonicalName="-327.68~327.67&#xA;单位：N" />
+					<Field id="1871800" idx="15" name="右推力杆-卡阻力设定" bits="16" offset="184" type="FIELD_FIXDATA" sign="1" lsb="0" msb="0" Range="" scale="[0,0.01,0]" canonicalName="-327.68~327.67&#xA;单位：N" />
+					<Field id="1871801" idx="16" name="左推力杆-锁定力设定" bits="16" offset="200" type="FIELD_FIXDATA" sign="1" lsb="0" msb="0" Range="" scale="[0,0.01,0]" canonicalName="-327.68~327.67&#xA;单位：N" />
+					<Field id="1871802" idx="17" name="右推力杆-锁定力设定" bits="16" offset="216" type="FIELD_FIXDATA" sign="1" lsb="0" msb="0" Range="" scale="[0,0.01,0]" canonicalName="-327.68~327.67&#xA;单位：N" />
+					<Field id="1871803" idx="18" name="左推力杆-电磁锁电流设定" bits="8" offset="232" type="FIELD_FIXDATA" sign="0" lsb="0" msb="0" Range="" scale="[0,0.02,0]" canonicalName="0~5.10&#xA;单位：A" />
+					<Field id="1871804" idx="19" name="右推力杆-电磁锁电流设定" bits="8" offset="240" type="FIELD_FIXDATA" sign="0" lsb="0" msb="0" Range="" scale="[0,0.02,0]" canonicalName="0~5.10&#xA;单位：A" />
+					<Field id="1871805" idx="20" name="左推力杆-延时吸合设定" bits="8" offset="248" type="FIELD_FIXDATA" sign="0" lsb="0" msb="0" Range="" scale="[0,1,0]" canonicalName="0~255&#xA;单位：ms" />
+					<Field id="1871806" idx="21" name="右推力杆-延时吸合设定" bits="8" offset="256" type="FIELD_FIXDATA" sign="0" lsb="0" msb="0" Range="" scale="[0,1,0]" canonicalName="0~255&#xA;单位：ms" />
+					<Field id="1871807" idx="22" name="左推力杆-摩擦阻尼力调节" bits="8" offset="264" type="FIELD_FIXDATA" sign="0" lsb="0" msb="0" Range="" scale="[0,0.1,0]" canonicalName="0~25.5&#xA;单位：N" />
+					<Field id="1871808" idx="23" name="右推力杆-摩擦阻尼力调节" bits="8" offset="272" type="FIELD_FIXDATA" sign="0" lsb="0" msb="0" Range="" scale="[0,0.1,0]" canonicalName="0~25.5&#xA;单位：N" />
+					<Field id="1871809" idx="24" name="TBD1" bits="8" offset="280" type="FIELD_FIXDATA" sign="0" lsb="0" msb="0" Range="" scale="[0,1,0]" canonicalName="——" />
+					<Field id="1871810" idx="25" name="TBD2" bits="8" offset="288" type="FIELD_FIXDATA" sign="0" lsb="0" msb="0" Range="" scale="[0,1,0]" canonicalName="——" />
+					<Field id="1871811" idx="26" name="TBD3" bits="8" offset="296" type="FIELD_FIXDATA" sign="0" lsb="0" msb="0" Range="" scale="[0,1,0]" canonicalName="——" />
+					<Field id="1871812" idx="27" name="TBD4" bits="8" offset="304" type="FIELD_FIXDATA" sign="0" lsb="0" msb="0" Range="" scale="[0,1,0]" canonicalName="——" />
+					<Field id="1871813" idx="28" name="TBD5" bits="8" offset="312" type="FIELD_FIXDATA" sign="0" lsb="0" msb="0" Range="" scale="[0,1,0]" canonicalName="——" />
+					<Field id="1871814" idx="29" name="校验和 1" bits="8" offset="320" type="FIELD_FIXDATA" sign="0" lsb="0" msb="0" Range="" scale="[0,1,0]" canonicalName="第3～40字节累加和；低8位。校验需在工具中按累加和配置，非CRC8。" />
+					<Field id="1871815" idx="30" name="校验和 2" bits="8" offset="328" type="FIELD_FIXDATA" sign="0" lsb="0" msb="0" Range="" scale="[0,1,0]" canonicalName="第3～40字节累加和；高8位。校验需在工具中按累加和配置，非CRC8。" />
+				</Signal>
+			</Block>
+		</OUT>
+	</Device>
+</ModelInterface>
